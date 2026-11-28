@@ -495,6 +495,8 @@ def gif_traj(D, nframes=100, fps=20):
     ax.plot(xs, 0 * xs, zs, color=GREY_DARK, lw=0.9)
     line, = ax.plot([], [], [], color=ACCENT, lw=0.8)
     head, = ax.plot([], [], [], "o", color=ACCENT, ms=4)
+    for art in [*ax.lines, *ax.collections]:          # the zoomed scene is wider than the square 3D axes
+        art.set_clip_on(False)
     ax.set(xlim=(-6.5, 6.5), ylim=(-6.5, 6.5), zlim=(-4.0, 4.0))
     ax.set_box_aspect((1, 1, 0.62), zoom=1.7)
     ax.set_axis_off()
