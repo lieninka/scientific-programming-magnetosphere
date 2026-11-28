@@ -1,0 +1,6 @@
+numpy>=2.0
+scipy>=1.10
+matplotlib>=3.7
+sympy>=1.12
+jupyter
+pytest

@@ -1,0 +1,9 @@
+{
+  "run": "Rbar=3.3 real WarpX 22.11 run",
+  "last_step": 1310,
+  "last_ct_over_Rc": 39.80678171781171,
+  "eps_conf_mc2": 54.47023277057956,
+  "Rc_m": 1.8307051304813045,
+  "EB0_J": 1093188.89884077,
+  "dEB_over_EB0_convention": "relative to first record"
+}
