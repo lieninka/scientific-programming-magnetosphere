@@ -70,7 +70,8 @@ Section 8 has three parts:
 | `src/spectra.py` | power-law fitting for the research section |
 | `tests/test_magnetosphere.py` | pytest checks (the same physics as the notebook) |
 | `data/` | reduced diagnostics of the WarpX run and digitized paper curves |
-| `figures/` | precomputed PIC-ladder and kink-slice figures |
+| `figures/` | original schematics (L-shells, dipole coordinates, Yee grid + leapfrog, Rodrigues), Boris–RK45 comparison, PIC-ladder and kink-slice figures, two animations; `make_figures.py` regenerates them |
+| `papers/Alves2018_kink_acceleration_bilingual.pdf` | the paper being reproduced (bilingual copy) |
 | `requirements.txt` | numpy, scipy, matplotlib, sympy, jupyter, pytest |
 | `REFLECTION.md` | one-page reflection |
 
@@ -78,8 +79,8 @@ Section 8 has three parts:
 
 - W. Baumjohann and R. A. Treumann, *Basic Space Plasma Physics*, Imperial College Press (1996): single-particle motion, adiabatic invariants.
 - M. G. Kivelson and C. T. Russell (eds.), *Introduction to Space Physics*, Cambridge University Press (1995): radiation belts, ring current.
-- 涂传诒 et al., *日地空间物理学* (2nd ed.), Science Press (2020).
-- E. P. Alves, J. Zrake and F. Fiuza, *Efficient Nonthermal Particle Acceleration by the Kink Instability in Relativistic Jets*, Phys. Rev. Lett. 121, 245101 (2018), arXiv:1810.05154. The digitized curves in `data/alves_paper_fig4a_*.csv` were extracted from the published figure for comparison.
+- 涂传诒 et al., *日地空间物理学* (2nd ed.), Science Press (2020). The PDF is **not** redistributed here for copyright reasons; for a copy, contact **lie.ninka520@gmail.com**.
+- E. P. Alves, J. Zrake and F. Fiuza, *Efficient Nonthermal Particle Acceleration by the Kink Instability in Relativistic Jets*, Phys. Rev. Lett. 121, 245101 (2018), arXiv:1810.05154. A bilingual copy is included in `papers/`; the digitized curves in `data/alves_paper_fig4a_*.csv` and `data/alves_paper_fig2a.csv` were extracted from the published figures for comparison.
 - The Boris pusher follows the standard algorithm of J. P. Boris (1970) and the presentation in Birdsall & Langdon, *Plasma Physics via Computer Simulation* (1991). The code in `src/pushers.py` was written for this project.
 - The new code and text in this repository are under the MIT licence (see `LICENSE`).
 
