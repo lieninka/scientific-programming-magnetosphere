@@ -169,70 +169,84 @@ def fig_lshells(D):
 
 # ============================ 2. dipole coordinates ==================================
 def fig_coords(D):
-    fig, ax = plt.subplots(figsize=(10.4, 5.4))
-    L, lamP = 4.0, np.deg2rad(25.0)
-    xs, zs = field_line(L)
-    ax.plot(xs, zs, color=GREY_DARK, lw=1.3)
-    ax.add_patch(Circle((0, 0), 1.0, fc=EARTH_FILL, ec=EARTH, lw=1.3, zorder=3))
-    ax.text(0, -0.45, "Earth", ha="center", fontsize=10.5, color=EARTH, zorder=4)
-    ax.axhline(0, color=GREY, lw=0.8, ls=(0, (5, 4)))
-    ax.plot([0, 0], [-1.85, 2.8], color=GREY, lw=0.8, ls=(0, (1.5, 3)))
-    ax.text(0.1, 2.62, r"dipole axis ($z$)", fontsize=11, color=GREY_DARK)
-    ax.text(9.3, -0.07, "magnetic equator", fontsize=11, color=GREY_DARK, ha="right", va="top")
-    ax.plot(0, 0, "o", color=INK, ms=4, zorder=5)
-    ax.text(-0.1, 0.08, "O", fontsize=12, ha="right", va="bottom", color=INK, zorder=5)
-    rP = L * np.cos(lamP) ** 2
-    rh = np.array([np.cos(lamP), np.sin(lamP)])
-    lh = np.array([-np.sin(lamP), np.cos(lamP)])
-    P = rP * rh
-    ax.plot([0, P[0]], [0, P[1]], color=INK, lw=1.2, zorder=4)
-    ax.text(0.55 * P[0] - 0.05, 0.55 * P[1] + 0.1, r"$r$", fontsize=14, ha="right", color=INK)
-    # coordinate lines through P: radial line (r increases) and the arc r = const (lambda increases)
-    ext = P + 0.85 * rh
-    ax.add_patch(FancyArrowPatch(P, ext, arrowstyle="-|>", mutation_scale=10, color=GREY, lw=0.9,
-                                 ls=(0, (2, 2))))
-    ax.text(*(ext + (0.05, -0.05)), r"$r$ increases", fontsize=10.5, color=GREY_DARK, va="top")
-    lam_arc = np.linspace(np.deg2rad(12), np.deg2rad(41), 80)
-    ax.plot(rP * np.cos(lam_arc[:-4]), rP * np.sin(lam_arc[:-4]), color=GREY, lw=0.9, ls=(0, (2, 2)))
-    ax.add_patch(FancyArrowPatch((rP * np.cos(lam_arc[-5]), rP * np.sin(lam_arc[-5])),
-                                 (rP * np.cos(lam_arc[-1]), rP * np.sin(lam_arc[-1])),
-                                 arrowstyle="-|>", mutation_scale=10, color=GREY, lw=0.9))
-    ax.text(rP * np.cos(lam_arc[-1]) - 0.08, rP * np.sin(lam_arc[-1]) + 0.05, r"$\lambda$ increases",
-            fontsize=10.5, color=GREY_DARK, ha="right", va="bottom")
-    ax.add_patch(Arc((0, 0), 2.9, 2.9, theta1=0, theta2=np.degrees(lamP), color=INK, lw=1.0, zorder=5))
-    ax.text(1.62 * np.cos(lamP / 2), 1.62 * np.sin(lamP / 2), r"$\lambda$", fontsize=14, color=INK,
-            va="center")
-    ax.plot(L, 0, "o", color=GREY_DARK, ms=4)
-    ax.add_patch(FancyArrowPatch((0, -0.32), (L, -0.32), arrowstyle="<->", mutation_scale=11,
-                                 color=GREY_DARK, lw=1.0, zorder=5))
-    ax.text(2.45, -0.4, r"$r_{\rm eq}=L\,R_E$", fontsize=12.5, ha="center", va="top", color=GREY_DARK)
-    ax.text(3.3, -1.42, r"$r=r_{\rm eq}\cos^2\lambda$", fontsize=13, color=GREY_DARK, va="center")
-    # field components at P (m_hat = -z_hat: B points north at the equator)
-    s = 1.25
-    Br, Bl = -2 * np.sin(lamP), np.cos(lamP)
-    pr, pl, pB = P + s * Br * rh, P + s * Bl * lh, P + s * (Br * rh + Bl * lh)
-    for a, b in ((pr, pB), (pl, pB)):
-        ax.plot([a[0], b[0]], [a[1], b[1]], color=GREY, lw=0.8, ls=(0, (2, 2)))
-    ax.add_patch(FancyArrowPatch(P, pr, arrowstyle="-|>", mutation_scale=14, color=EARTH, lw=1.6, zorder=7))
-    ax.add_patch(FancyArrowPatch(P, pl, arrowstyle="-|>", mutation_scale=14, color=EARTH, lw=1.6, zorder=7))
-    ax.add_patch(FancyArrowPatch(P, pB, arrowstyle="-|>", mutation_scale=16, color=ACCENT, lw=2.0, zorder=8))
-    ax.plot(*P, "o", color=INK, ms=5, zorder=9)
-    ax.text(P[0] + 0.12, P[1] - 0.05, "P", fontsize=12, ha="left", va="top", color=INK)
-    ax.text(*(pr + (0.02, -0.12)), r"$B_r$", fontsize=13, color=EARTH, ha="left", va="top")
-    ax.text(*(pl + (0.08, 0.0)), r"$B_\lambda$", fontsize=13, color=EARTH, ha="left")
-    ax.text(*(pB + (-0.1, 0.05)), r"$\mathbf{B}$", fontsize=14, color=ACCENT, ha="right")
-    box = ("$B_r=-2B_0\\,(R_E/r)^3\\sin\\lambda$\n"
-           "$B_\\lambda=B_0\\,(R_E/r)^3\\cos\\lambda$\n"
-           "$|\\mathbf{B}|=B_0\\,(R_E/r)^3\\sqrt{1+3\\sin^2\\lambda}$")
-    ax.text(5.1, 2.7, box, fontsize=12.5, va="top", ha="left", linespacing=1.7,
-            bbox=dict(boxstyle="round,pad=0.5", fc="white", ec="0.8", lw=0.8))
-    ax.text(5.1, 1.05, r"$B_r$ along $\hat{r}$, $B_\lambda$ along $\hat{\lambda}$ (northward);" "\n"
-            r"$\mathbf{B}$ is tangent to the field line." "\n" r"$B_0=3.12\times10^{-5}$ T at $r=R_E$.",
-            fontsize=11, color=GREY_DARK, va="top", linespacing=1.5)
-    ax.set(xlim=(-1.4, 9.6), ylim=(-1.85, 2.85), xlabel=r"$x\ /\ R_E$", ylabel=r"$z\ /\ R_E$",
-           title=r"Dipole coordinates $(r,\lambda)$ and field components")
+    """Dipole coordinates and field components, drawn to scale in R_E."""
+    fig, ax = plt.subplots(figsize=(11, 7.4))
     ax.set_aspect("equal")
-    fig.savefig(HERE / "dipole_coordinates.png", dpi=DPI, bbox_inches="tight", pad_inches=0.12)
+    ax.axis("off")
+    ax.set_xlim(-16.5, 16.5)
+    ax.set_ylim(-9.8, 9.8)
+
+    # full dipole loops (both hemispheres), r = r_eq cos^2(lambda), r >= R_E
+    for req in [1.6, 2.0, 2.6, 3.2, 4.0, 5.0, 6.0, 7.5, 9.0, 11.0, 13.0, 15.0]:
+        lam = np.linspace(-1.52, 1.52, 900)
+        r = req * np.cos(lam) ** 2
+        x, z = r * np.cos(lam), r * np.sin(lam)
+        m = r >= 1.0
+        for sgn in (1, -1):
+            ax.plot(sgn * x[m], z[m], color="0.62", lw=0.8, zorder=1)
+
+    # highlight L = 6
+    req = 6.0
+    lam = np.linspace(-1.52, 1.52, 1000)
+    r = req * np.cos(lam) ** 2
+    x, z = r * np.cos(lam), r * np.sin(lam)
+    m = r >= 1.0
+    for sgn in (1, -1):
+        ax.plot(sgn * x[m], z[m], color=ACCENT, lw=1.7, zorder=2)
+    ax.text(5.55, -0.55, r"$L=6$", fontsize=12, color=ACCENT, ha="left", va="top")
+
+    # Earth at its true radius R_E
+    ax.add_patch(Circle((0, 0), 1.0, fc=EARTH_FILL, ec=EARTH, lw=1.1, zorder=4))
+    ax.text(0.0, -1.45, "Earth", fontsize=9.5, color=EARTH, ha="center", va="top")
+
+    # point P on L = 6 at lambda = 30 deg
+    lam_p = np.deg2rad(30.0)
+    r_p = req * np.cos(lam_p) ** 2
+    P = np.array([r_p * np.cos(lam_p), r_p * np.sin(lam_p)])
+
+    ax.plot([0, P[0]], [0, P[1]], color=INK, lw=0.9, zorder=3)
+    ax.text(0.50 * P[0] + 0.18, 0.50 * P[1] + 0.20, r"$r$", fontsize=14)
+    ax.plot(*P, "o", ms=5.5, color=INK, zorder=6)
+    ax.text(P[0] + 0.22, P[1] + 0.22, r"$P$", fontsize=14)
+
+    ax.plot([-16, 16], [0, 0], color="0.55", lw=0.7, ls=(0, (4, 4)), zorder=1)
+    ax.add_patch(Arc((0, 0), 6.4, 6.4, theta1=0, theta2=30, color=INK, lw=0.9))
+    ax.text(3.45 * np.cos(np.deg2rad(15)), 3.45 * np.sin(np.deg2rad(15)),
+            r"$\lambda$", fontsize=15)
+
+    # field components at P; B is the exact vector sum of the drawn components
+    rhat = np.array([np.cos(lam_p), np.sin(lam_p)])
+    lamhat = np.array([-np.sin(lam_p), np.cos(lam_p)])
+    br_vec = -1.35 * rhat
+    bl_vec = 1.05 * lamhat
+
+    def arrow(start, vec, color, ltext, offset, lw=1.7):
+        end = start + vec
+        ax.add_patch(FancyArrowPatch(start, end, arrowstyle="-|>", mutation_scale=13,
+                                     color=color, lw=lw, zorder=7))
+        ax.text(end[0] + offset[0], end[1] + offset[1], ltext,
+                color=color, fontsize=12, ha="center", va="center")
+
+    arrow(P, br_vec, EARTH, r"$B_r$", (-0.55, -0.05))
+    arrow(P, bl_vec, "#2ca02c", r"$B_\lambda$", (0.30, 0.18))
+    arrow(P, br_vec + bl_vec, ACCENT, r"$\mathbf{B}$", (-0.10, 0.32))
+
+    # a few L labels on the equator
+    for req_lab, txt in [(3.2, "3.2"), (6.0, "6"), (11.0, "11")]:
+        ax.plot([req_lab], [0], "|", ms=6, color="0.45")
+        ax.text(req_lab, 0.18, txt, fontsize=9, color="0.45", ha="center", va="bottom")
+
+    # small axis indicator
+    ax.add_patch(FancyArrowPatch((-16.0, -8.9), (-14.2, -8.9), arrowstyle="-|>",
+                                 mutation_scale=10, color=INK, lw=1.0))
+    ax.add_patch(FancyArrowPatch((-16.0, -8.9), (-16.0, -7.2), arrowstyle="-|>",
+                                 mutation_scale=10, color=INK, lw=1.0))
+    ax.text(-14.0, -9.05, r"$x$", fontsize=12)
+    ax.text(-16.25, -7.0, r"$z$", fontsize=12)
+
+    fig.tight_layout(pad=0.2)
+    fig.savefig(HERE / "dipole_coordinates.png", dpi=DPI, bbox_inches="tight",
+                facecolor="white")
     plt.close(fig)
 
 
