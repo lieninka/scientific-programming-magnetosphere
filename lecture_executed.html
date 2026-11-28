@@ -7796,7 +7796,7 @@ a.anchor-link {
 <!-- End of mermaid configuration --></head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <main>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9ec97036">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=06f8f48a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7887,7 +7887,7 @@ Author: Yi Li · Total time: 60 min</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=146dbda4">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=1fa4bef0">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7925,6 +7925,17 @@ Author: Yi Li · Total time: 60 min</p>
 <span class="k">if</span> <span class="n">root</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
     <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">"Repository not found. Run the notebook from the repo root "</span>
                        <span class="s2">"or edit REPO_URL in this cell."</span><span class="p">)</span>
+
+<span class="c1"># In Colab the repository may have been cloned by an earlier run, before new</span>
+<span class="c1"># figures were added. Pull the latest commit so every figure is present.</span>
+<span class="k">if</span> <span class="n">IN_COLAB</span><span class="p">:</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">subprocess</span><span class="o">.</span><span class="n">run</span><span class="p">([</span><span class="s2">"git"</span><span class="p">,</span> <span class="s2">"-C"</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">root</span><span class="p">),</span> <span class="s2">"pull"</span><span class="p">,</span> <span class="s2">"--ff-only"</span><span class="p">],</span> <span class="n">check</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+                       <span class="n">stdout</span><span class="o">=</span><span class="n">subprocess</span><span class="o">.</span><span class="n">DEVNULL</span><span class="p">,</span> <span class="n">stderr</span><span class="o">=</span><span class="n">subprocess</span><span class="o">.</span><span class="n">DEVNULL</span><span class="p">)</span>
+    <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+        <span class="k">pass</span>
+
+<span class="n">root</span> <span class="o">=</span> <span class="n">root</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span>
 <span class="n">sys</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">root</span><span class="p">))</span>
 <span class="n">DATA</span> <span class="o">=</span> <span class="n">root</span> <span class="o">/</span> <span class="s2">"data"</span>
 <span class="n">FIG</span> <span class="o">=</span> <span class="n">root</span> <span class="o">/</span> <span class="s2">"figures"</span>
@@ -7947,7 +7958,7 @@ Author: Yi Li · Total time: 60 min</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=db04978a">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=6800cd9b">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7989,7 +8000,8 @@ Author: Yi Li · Total time: 60 min</p>
     <span class="k">if</span> <span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
         <span class="n">display</span><span class="p">(</span><span class="n">Image</span><span class="p">(</span><span class="n">filename</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">path</span><span class="p">),</span> <span class="n">width</span><span class="o">=</span><span class="n">width</span><span class="p">))</span>
     <span class="k">else</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[figure not found: </span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">]"</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[figure not found: </span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">] | In Colab, re-run the first cell "</span>
+              <span class="s2">"(it pulls the latest commit), or restart the runtime and Run all."</span><span class="p">)</span>
 
 <span class="nb">print</span><span class="p">(</span><span class="s2">"numpy   "</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">__version__</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"scipy   "</span><span class="p">,</span> <span class="nb">__import__</span><span class="p">(</span><span class="s2">"scipy"</span><span class="p">)</span><span class="o">.</span><span class="n">__version__</span><span class="p">)</span>
@@ -8017,7 +8029,7 @@ matplotlib 3.10.8
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=5d91c1af">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=df0356fd">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8067,7 +8079,7 @@ matplotlib 3.10.8
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=8475499c">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=16b2e747">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8094,7 +8106,7 @@ matplotlib 3.10.8
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=33858d26">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=5b722a8b">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8148,7 +8160,7 @@ matplotlib 3.10.8
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=24e713b8">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d563a12b">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8164,7 +8176,7 @@ matplotlib 3.10.8
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=798d764b">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=6d5d395c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8199,7 +8211,7 @@ $\displaystyle \left( v_{perp} \cos{\left(\omega_{c} t \right)}, \  - v_{perp} \
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=6a0dbb65">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=52117ae2">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8228,7 +8240,7 @@ $\displaystyle \left( x_{0} + \frac{v_{perp} \sin{\left(\omega_{c} t \right)}}{\
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=f3fce61e">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=316a82e1">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8259,7 +8271,7 @@ $\displaystyle \frac{v_{perp}^{2}}{\omega_{c}^{2}}$
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ad4b3f26">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d1274cc7">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8324,7 +8336,7 @@ $\displaystyle \frac{v_{perp}^{2}}{\omega_{c}^{2}}$
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=2cc71d66">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=bb0ab7cb">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8378,7 +8390,7 @@ $\displaystyle \frac{v_{perp}^{2}}{\omega_{c}^{2}}$
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr" tabindex="0">
 <pre>&lt;&gt;:28: SyntaxWarning: invalid escape sequence '\p'
 &lt;&gt;:28: SyntaxWarning: invalid escape sequence '\p'
-C:\Users\Lenovo\AppData\Local\Temp\ipykernel_50264\3747779399.py:28: SyntaxWarning: invalid escape sequence '\p'
+C:\Users\Lenovo\AppData\Local\Temp\ipykernel_38336\3747779399.py:28: SyntaxWarning: invalid escape sequence '\p'
   title="(b) add $v_\parallel$: the orbit is a helix")
 </pre>
 </div>
@@ -8392,7 +8404,7 @@ C:\Users\Lenovo\AppData\Local\Temp\ipykernel_50264\3747779399.py:28: SyntaxWarni
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=083be3fd">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=93a4c254">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8407,7 +8419,7 @@ C:\Users\Lenovo\AppData\Local\Temp\ipykernel_50264\3747779399.py:28: SyntaxWarni
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=f4d5e81b">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=9e1615bd">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8440,7 +8452,7 @@ $\displaystyle \frac{m v_{perp}^{2}}{2 B}$
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b9114985">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4a238ecf">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8481,7 +8493,7 @@ $\displaystyle \frac{m v_{perp}^{2}}{2 B}$
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e13f0985">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=6d8fad52">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8512,7 +8524,7 @@ B_\lambda=+B_0\left(\frac{R_E}{r}\right)^3\cos\lambda,\qquad
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=bd110d83">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=abed7fbc">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8549,7 +8561,7 @@ $\displaystyle \left( 0, \  0, \  0, \  0\right)$
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=634daa5d">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=69dac85d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8575,7 +8587,7 @@ $\displaystyle \left( 0, \  0, \  0, \  0\right)$
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=4ddd62d5">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=5cd2bf36">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8606,7 +8618,7 @@ $\displaystyle r_{eq} \cos^{2}{\left(\lambda \right)}$
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=8b47c475">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=78c119a6">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8633,7 +8645,7 @@ $\displaystyle 0$
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=62b918fd">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=f29797c8">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8666,7 +8678,7 @@ $\displaystyle \left( 0.578637585938513, \  33.154\right)$
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=27f24a4c">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=aff05dda">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8677,7 +8689,7 @@ $\displaystyle \left( 0.578637585938513, \  33.154\right)$
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7373a21c">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7e0afeea">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8731,7 +8743,7 @@ $\displaystyle \left( 0.578637585938513, \  33.154\right)$
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=58e50eb4">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4d80d90b">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8836,19 +8848,19 @@ $\displaystyle \left( 0.578637585938513, \  33.154\right)$
 <tbody>
 <tr>
 <td>gyration</td>
-<td>$T_c=2\pi m/(qB)$</td>
+<td><span style="white-space:nowrap">$T_c=2\pi m/(qB)$</span></td>
 <td>$0.45$ s</td>
 <td>$0.45$ s</td>
 </tr>
 <tr>
 <td>bounce</td>
-<td>$T_b=4\displaystyle\int_0^{\lambda_m}\frac{ds}{v_\parallel}$</td>
+<td><span style="white-space:nowrap">$T_b=4\int_0^{\lambda_m} ds/v_\parallel$</span></td>
 <td>$\sim 110$ s</td>
 <td>$\sim 11$ s</td>
 </tr>
 <tr>
 <td>drift</td>
-<td>$T_d\sim 2\pi r/v_d$</td>
+<td><span style="white-space:nowrap">$T_d\sim 2\pi r/v_d$</span></td>
 <td>$\sim 12$ h</td>
 <td>$\sim 8$ min</td>
 </tr>
@@ -8859,7 +8871,7 @@ $\displaystyle \left( 0.578637585938513, \  33.154\right)$
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=31a5b64e">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ab28ed3f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8925,7 +8937,7 @@ $\displaystyle \left( 0.578637585938513, \  33.154\right)$
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=139f3e38">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=eb4a5f85">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8976,7 +8988,7 @@ r0   = 3.823e+07 m
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c7a1ba83">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=bc9ef719">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8989,7 +9001,7 @@ r0   = 3.823e+07 m
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=7b56340c">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=92813902">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9034,7 +9046,7 @@ r0   = 3.823e+07 m
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=afb195ac">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f1ec9539">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9078,7 +9090,7 @@ $$</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=aa55214d">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=11bc8fe4">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9110,7 +9122,7 @@ $\displaystyle 0$
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=600c5dd3">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=633bf5c2">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9138,7 +9150,7 @@ $\displaystyle 0$
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=5b3f252f">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=43e22261">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9165,7 +9177,7 @@ $\displaystyle 0$
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f2761fcb">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3f801dfa">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9185,7 +9197,7 @@ $\displaystyle 0$
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=fb227b66">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=8f397559">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9226,7 +9238,7 @@ library: [ 2214020.96655693 -1772863.1847858  -1681263.97261961]
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ab53ff99">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cf633ea8">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9237,7 +9249,7 @@ library: [ 2214020.96655693 -1772863.1847858  -1681263.97261961]
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=967a6a56">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=f640a78f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9291,7 +9303,7 @@ RK45     rtol = 1e-09    15338      3.6e-08
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=df9cbbf4">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=62a872ec">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9342,7 +9354,7 @@ RK45     rtol = 1e-09    15338      3.6e-08
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d05bfea2">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=779dc1f6">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9354,7 +9366,7 @@ RK45     rtol = 1e-09    15338      3.6e-08
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=afe30677">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e2f9c891">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9401,7 +9413,7 @@ RK45     rtol = 1e-09    15338      3.6e-08
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=76b38603">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=d021d46d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9438,7 +9450,7 @@ RK45     rtol = 1e-09    15338      3.6e-08
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=122f1ba3">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=88671078">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9527,7 +9539,7 @@ RK45     rtol = 1e-09    15338      3.6e-08
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a3664b73">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7c4a3bbb">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9539,7 +9551,7 @@ RK45     rtol = 1e-09    15338      3.6e-08
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=7bc136f1">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=476f42ce">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9605,7 +9617,7 @@ RK45     rtol = 1e-09    15338      3.6e-08
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=423a26c8">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=ccb4de1f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9632,7 +9644,7 @@ RK45     rtol = 1e-09    15338      3.6e-08
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d6edb905">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=09547ff0">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9643,7 +9655,7 @@ RK45     rtol = 1e-09    15338      3.6e-08
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=b76a3240">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=b4bba797">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9688,7 +9700,7 @@ RK45     rtol = 1e-09    15338      3.6e-08
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=67656a9d">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=246216e0">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9699,7 +9711,7 @@ RK45     rtol = 1e-09    15338      3.6e-08
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=ebdb9f6f">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=ca9f0dba">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9731,7 +9743,7 @@ RK45     rtol = 1e-09    15338      3.6e-08
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=61fc2ab5">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=75af0780">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9788,7 +9800,7 @@ RK45     rtol = 1e-09    15338      3.6e-08
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=655b87e6">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=4cc65e94">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9815,7 +9827,7 @@ RK45     rtol = 1e-09    15338      3.6e-08
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=109a4355">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=34944ada">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9829,7 +9841,7 @@ RK45     rtol = 1e-09    15338      3.6e-08
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=25942d91">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cd90cc2f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9895,7 +9907,7 @@ alpha =   80 deg -&gt; mirror at   4.7 deg
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=feed9129">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0610338e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9936,7 +9948,7 @@ alpha =   80 deg -&gt; mirror at   4.7 deg
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=34426ff3">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2cd2977f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9949,7 +9961,7 @@ alpha =   80 deg -&gt; mirror at   4.7 deg
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=74cbf358">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=1acbdf08">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9993,7 +10005,7 @@ predicted mirror latitude: 14.69 deg
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=29f9a0ad">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=28931710">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -10006,7 +10018,7 @@ v_\parallel(\lambda)=v\sqrt{1-\frac{B(\lambda)}{B_m}}.$$</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=d9b81ffd">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=47e78eab">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -10052,7 +10064,7 @@ library :   115.02 s
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=935c8cb6">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f6519c97">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -10069,7 +10081,7 @@ library :   115.02 s
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=10ffc2dc">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=16b06dab">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -10096,7 +10108,7 @@ library :   115.02 s
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0df8f215">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e3f46387">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -10116,7 +10128,7 @@ library :   115.02 s
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=662336ea">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=b5bbddca">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -10143,7 +10155,7 @@ library :   115.02 s
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=89c6e023">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ded16384">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -10155,7 +10167,7 @@ library :   115.02 s
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=33c3feef">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=84508928">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -10206,7 +10218,7 @@ paper main result  p = 2.75
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=77aff089">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=7e962c2d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -10266,7 +10278,7 @@ paper main result  p = 2.75
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9353b2a0">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3f2f2f03">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -10284,7 +10296,7 @@ paper main result  p = 2.75
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4c607b1f">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=011041e4">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
