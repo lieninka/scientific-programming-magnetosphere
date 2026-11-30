@@ -62,6 +62,7 @@ Section 8 has three parts:
 |---|---|
 | `lecture.ipynb` | the lecture notebook (outputs cleared) |
 | `lecture_executed.html` | the same notebook with all outputs (backup, for people without Python) |
+| `lecture_zh.ipynb` | Chinese notes version: same code, Chinese explanations and teaching notes |
 | `solutions.ipynb` | solutions of the audience exercises |
 | `src/constants.py` | physical constants and Earth parameters |
 | `src/fields.py` | dipole field, field lines, mirror latitude |
